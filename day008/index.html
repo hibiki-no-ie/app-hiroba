@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>どこにしまった？探し物ノート｜みやんのアプリ広場</title><meta name="description" content="しまった場所を書いておけば、あとで検索して探せます。">
+<meta property="og:title" content="どこにしまった？探し物ノート｜みやんのアプリ広場"><meta property="og:description" content="しまった場所を書いておけば、あとで検索して探せます。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.card h3{margin:0;font-size:24px}.pl{font-size:28px;font-weight:700;color:var(--g);line-height:1.4}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.008</p><h1><span class="nb">どこにしまった？</span><span class="nb">探し物ノート</span></h1><p class="lead">しまった場所を書いておけば、あとで検索して探せます。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<label for="s">何を探していますか？</label><input id="s" type="search" placeholder="例：電池" autocomplete="off"><p id="ct" aria-live="polite"></p><div id="ls"></div>
+<h2 id="fh"></h2><form id="f"><label for="n">物の名前</label><input id="n" maxlength="50" placeholder="例：予備の電池" autocomplete="off"><label for="p">しまった場所</label><input id="p" maxlength="100" placeholder="例：リビングの棚・上の段" autocomplete="off"><p id="er" class="err" role="alert"></p><div class="row"><button id="sb"></button><button type="button" class="sub" id="cx">やめる</button></div></form>
+<div class="box"><strong>書かないでほしいもの</strong><br>現金・通帳・貴重品の置き場所、暗証番号。記録に鍵はかかりません。スマホを見た人には読めてしまいます。</div><p class="note">記録はこのスマホの中だけに残り、外部には送りません。ブラウザの「履歴とデータの消去」をすると、記録も消えることがあります。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const K='hibiki-storage-v1',N=s=>s.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\s+/g,'');let L=load(K,[],v=>Array.isArray(v)&&v.every(x=>x&&x.id&&typeof x.n==='string'&&typeof x.p==='string')),E=null;
+function draw(){const q=N($('#s').value),A=L.filter(x=>N(x.n).includes(q)||N(x.p).includes(q)).sort((a,b)=>b.t-a.t);$('#ct').textContent=!L.length?'':q?`${A.length}件 見つかりました（全部で${L.length}件）`:`登録した物 ${L.length}件`;$('#ls').replaceChildren(...A.map(x=>el('div',{class:'card'},el('h3',{textContent:x.n}),el('div',{class:'note',textContent:'しまった場所'}),el('div',{class:'pl',textContent:x.p}),el('div',{class:'row'},el('button',{class:'sub',textContent:'直す',onclick:()=>{E=x.id;$('#n').value=x.n;$('#p').value=x.p;form();$('#fh').scrollIntoView();$('#n').focus()}}),el('button',{class:'del',textContent:'消す',onclick:async()=>{if(await ask(`「${x.n}」の記録を消しますか？`)){L=L.filter(y=>y.id!==x.id);if(E===x.id)clr();save(K,L);draw()}}})))));if(!A.length)$('#ls').append(el('p',{class:'box',textContent:L.length?'見つかりませんでした。短い言葉や、場所の名前でも探してみてください。':'まだ記録がありません。物をしまったときに、下から登録しておきましょう。'}))}
+function form(){$('#fh').textContent=E?'記録を直す':'新しく登録する';$('#sb').textContent=E?'これで直す':'登録する';$('#cx').hidden=!E}function clr(){E=null;$('#n').value=$('#p').value='';$('#er').textContent='';form()}
+$('#s').oninput=draw;$('#cx').onclick=clr;$('#f').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),p=$('#p').value.trim();if(!n||!p){$('#er').textContent=!n?'物の名前を入れてください。':'しまった場所を入れてください。';return}if(E)Object.assign(L.find(x=>x.id===E),{n,p});else L.push({id:uid(),n,p,t:Date.now()});save(K,L);clr();$('#s').value='';draw();toast('登録しました')};form();draw()</script></body></html>

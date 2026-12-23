@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>どっちがお得？お買い物電卓｜みやんのアプリ広場</title><meta name="description" content="値段と量を入れると、どちらが割安かすぐわかります。">
+<meta property="og:title" content="どっちがお得？お買い物電卓｜みやんのアプリ広場"><meta property="og:description" content="値段と量を入れると、どちらが割安かすぐわかります。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.two{display:grid;gap:14px}@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}.two .card{margin:0}.two h2{margin:0}.big{font-size:30px;font-weight:700;color:var(--g);line-height:1.4}.bar{height:26px;background:var(--ln);border-radius:8px;margin:4px 0 12px}.bar.w{background:var(--g)}.pr{font-size:28px;font-weight:700}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.005</p><h1><span class="nb">どっちがお得？</span><span class="nb">お買い物電卓</span></h1><p class="lead">値段と量を入れると、どちらが割安かすぐわかります。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<p class="lb">量の単位</p><div class="row" id="u"></div>
+<div class="two"><div class="card"><h2>商品A</h2><label for="ap">値段（円）</label><input id="ap" inputmode="decimal" autocomplete="off" placeholder="例：398"><label for="aq">量（<span class="un"></span>）</label><input id="aq" inputmode="decimal" autocomplete="off" placeholder="例：800"></div>
+<div class="card"><h2>商品B</h2><label for="bp">値段（円）</label><input id="bp" inputmode="decimal" autocomplete="off" placeholder="例：548"><label for="bq">量（<span class="un"></span>）</label><input id="bq" inputmode="decimal" autocomplete="off" placeholder="例：1200"></div></div>
+<p id="m" class="err" role="status"></p><div id="r" class="box" aria-live="polite" hidden></div>
+<button class="del" id="c" style="width:100%">入力を全部消す</button>
+<p class="note">税込みどうしなど、同じ条件の値段で比べてください。入力した内容は保存しません。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+let U='g';const D={g:['g',100,'100gあたり'],ml:['ml',100,'100mlあたり'],'個':['個',1,'1個あたり']};
+function units(){$('#u').replaceChildren(...Object.keys(D).map(k=>{const b=el('button',{type:'button',class:k===U?'':'sub',textContent:k,onclick:()=>{U=k;units();calc()}});b.setAttribute('aria-pressed',k===U);return b}));$$('.un').forEach(x=>x.textContent=D[U][0])}
+function calc(){const I=['ap','aq','bp','bq'].map(i=>$('#'+i).value.trim()),N=['商品Aの値段','商品Aの量','商品Bの値段','商品Bの量'];$('#r').hidden=true;$('#m').textContent='';if(I.every(x=>!x))return;
+for(let i=0;i<4;i++){if(!I[i])continue;const v=num(I[i]);if(!(v>0)||!isFinite(v)){$('#m').textContent=N[i]+'は、0より大きい数字で入れてください。';return}if(U==='個'&&i%2&&!Number.isInteger(v)){$('#m').textContent=N[i]+'は、1、2、3のような数で入れてください。';return}}
+const z=I.findIndex(x=>!x);if(z>=0){$('#m').textContent='次は「'+N[z]+'」を入れてください。';return}
+const[a,b,c,d]=I.map(num),A=a/b*D[U][1],B=c/d*D[U][1];if(![A,B].every(isFinite)){$('#m').textContent='計算できない数字です。もう一度確かめてください。';return}
+const mx=Math.max(A,B),same=Math.abs(A-B)<=mx*1e-9,f=x=>x.toLocaleString('ja-JP',{minimumFractionDigits:2,maximumFractionDigits:2});
+const bar=(n,x,w)=>{const e=el('div',{class:'bar'+(w?' w':'')});e.style.width=Math.max(3,x/mx*100)+'%';return[el('div',{textContent:`商品${n}：${D[U][2]}`}),el('div',{class:'pr',textContent:f(x)+'円'}),e]};
+$('#r').replaceChildren(el('p',{class:'big',textContent:same?'どちらも同じ単価です':`商品${A<B?'A':'B'}がお得！ 約${((mx-Math.min(A,B))/mx*100).toFixed(1)}%割安`}),...bar('A',A,A<B&&!same),...bar('B',B,B<A&&!same));$('#r').hidden=false}
+$$('input').forEach(i=>i.oninput=calc);$('#c').onclick=()=>{$$('input').forEach(i=>i.value='');calc();$('#ap').focus()};units()</script></body></html>

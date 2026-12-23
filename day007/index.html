@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>らくらく伝言ボード｜みやんのアプリ広場</title><meta name="description" content="伝えたい言葉を、大きな文字と声で相手に伝えます。">
+<meta property="og:title" content="らくらく伝言ボード｜みやんのアプリ広場"><meta property="og:description" content="伝えたい言葉を、大きな文字と声で相手に伝えます。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+#bd{white-space:pre-wrap;background:#fff;color:#111;border:3px solid var(--g);border-radius:18px;padding:20px;min-height:190px;max-height:60vh;overflow:auto;font-weight:700;line-height:1.45;display:grid;place-items:center;text-align:center}#bd.dark{background:#111;color:#fff}#pn.full{position:fixed;inset:0;z-index:50;background:var(--iv);padding:12px;display:flex;flex-direction:column;overflow:auto}#pn.full #bd{flex:1;max-height:none}#pn.full .row{flex:0 0 auto;margin:10px 0 0}button{min-height:64px}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.007</p><h1><span class="nb">らくらく</span><span class="nb">伝言ボード</span></h1><p class="lead">伝えたい言葉を、大きな文字と声で相手に伝えます。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<div id="pn"><div id="bd" role="status"></div><div class="row"><button id="fu">画面いっぱい</button><button id="sp">声で読む</button></div></div><p id="vm" class="note"></p>
+<p class="lb">文字の大きさ</p><div class="row" id="z"></div>
+<h2>伝えたい言葉を選ぶ</h2><div class="row" id="q"></div>
+<h2>自分の言葉で伝える</h2><label for="i">伝えたいこと（200文字まで）</label><textarea id="i" rows="3" maxlength="200"></textarea><p class="note" id="ct"></p><button id="sh" style="width:100%">この文章を出す</button>
+<div class="row"><button class="sub" id="bk">黒い背景にする</button><button class="sub" id="cp">コピーする</button><button class="del" id="cl">消す</button></div>
+<p class="box"><strong>緊急のときは使わないでください。</strong><br>急な病気や事故のときは119番、事件のときは110番へ電話を。このアプリに通報する機能はありません。</p><p class="note">入力した文章は、外部に送らず、保存もしません。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const Z={'標準':36,'大':52,'特大':72};let T='',z='大',k=false,V=null,sp=false;const S=window.speechSynthesis;
+function draw(){const b=$('#bd');b.textContent=T||'ここに言葉が出ます';b.style.fontSize=Z[z]+'px';b.classList.toggle('dark',k);$('#bk').textContent=k?'白い背景にする':'黒い背景にする';$('#z').replaceChildren(...Object.keys(Z).map(n=>{const x=el('button',{class:n===z?'':'sub',textContent:n,onclick:()=>{z=n;draw()}});x.setAttribute('aria-pressed',n===z);return x}));$('#cp').disabled=!T;$('#sp').disabled=!T||!V;$('#sp').textContent=sp?'読むのを止める':'声で読む';$('#ct').textContent=$('#i').value.length+' / 200文字'}
+function stop(){if(S)S.cancel();sp=false}function set(t){stop();T=t;draw();$('#pn').scrollIntoView({block:'start'})}
+function voice(){V=S?S.getVoices().find(v=>/^ja/i.test(v.lang)&&v.localService)||null:null;$('#vm').textContent=V?'':'この端末では声の読み上げが使えません。大きな文字は使えます。';draw()}
+$('#sp').onclick=()=>{if(sp){stop();return draw()}if(!V||!T)return;S.cancel();const u=new SpeechSynthesisUtterance(T);u.voice=V;u.lang='ja-JP';u.rate=.8;u.onend=u.onerror=()=>{sp=false;draw()};sp=true;draw();S.speak(u)};
+const full=f=>{$('#pn').classList.toggle('full',f);$('#fu').textContent=f?'元にもどす':'画面いっぱい';document.body.style.overflow=f?'hidden':''};$('#fu').onclick=async()=>{const f=!$('#pn').classList.contains('full');full(f);try{if(f)await $('#pn').requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});
+['ありがとう','お水をください','少し|待ってください','トイレは|どこですか？','もう一度|お願いします','ゆっくり|話してください','手伝って|ください','大丈夫です'].forEach(t=>$('#q').append(el('button',{class:'sub','aria-label':t.replace('|',''),onclick:()=>set(t.replace('|',''))},...t.split('|').map(x=>el('span',{class:'nb',textContent:x})))));
+$('#i').oninput=draw;$('#sh').onclick=()=>{const t=$('#i').value.trim();t?set(t):toast('伝えたいことを入力してください')};$('#bk').onclick=()=>{k=!k;draw()};$('#cp').onclick=()=>copy(T);$('#cl').onclick=()=>{$('#i').value='';set('')};addEventListener('pagehide',stop);if(S)S.onvoiceschanged=voice;voice()</script></body></html>

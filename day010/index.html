@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなで楽しむお絵かき広場｜みやんのアプリ広場</title><meta name="description" content="指一本で自由に描けます。描いた絵は画像で残せます。">
+<meta property="og:title" content="みんなで楽しむお絵かき広場｜みやんのアプリ広場"><meta property="og:description" content="指一本で自由に描けます。描いた絵は画像で残せます。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+#cv{display:block;width:100%;max-width:min(100%,78vh);aspect-ratio:1;margin:auto;background:#fff;border:3px solid var(--g);border-radius:12px;touch-action:none;cursor:crosshair}#co{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}#co button{background:#fff;color:#111;border-color:#bbb;padding:6px 2px;font-size:18px}#co button::before{content:""!important;display:block;height:26px;margin:0 6px 4px;border-radius:6px;background:var(--c);border:1px solid #888}#co button[aria-pressed=true]{border:4px solid #111;padding:4px 0;background:#fff3cf;color:#111}#pr img{width:100%;border:2px solid var(--ln)}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.010</p><h1><span class="nb">みんなで楽しむ</span><span class="nb">お絵かき広場</span></h1><p class="lead">指一本で自由に描けます。描いた絵は画像で残せます。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<canvas id="cv" width="1200" height="1200" aria-label="お絵かきをする場所"></canvas>
+<div class="row"><button class="sub" id="un">ひとつ戻す</button><button class="sub" id="er">消しゴム</button><button class="del" id="cl">全部消す</button></div>
+<p class="lb">色：<span id="cn"></span></p><div id="co"></div>
+<p class="lb">線の太さ</p><div class="row" id="w"></div>
+<button id="sv" style="width:100%;margin-top:14px">絵を保存する</button><div id="pr" class="box" hidden></div>
+<p class="note">描いた絵は外部に送りません。保存しないでページを閉じると、絵は消えます。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const cv=$('#cv'),X=cv.getContext('2d'),bs=el('canvas',{width:1200,height:1200}),Y=bs.getContext('2d'),C={'黒':'#111111','灰色':'#8a8a8a','茶色':'#7a4a24','赤':'#d3222a','朱色':'#ef7d1a','黄色':'#f6cf1c','黄緑':'#8ac43f','緑':'#1d7a3e','水色':'#4fb7e6','青':'#1f4fb0','紫':'#7b3fa0','桃色':'#f08cb0'},W={'細い':6,'普通':16,'太い':40};let c='黒',w='普通',E=false,S=[],cur=null,pid=null,url=null,dirty=false;
+const wipe=x=>{x.fillStyle='#fff';x.fillRect(0,0,1200,1200)};wipe(Y);
+function line(x,s){const p=s.p;x.strokeStyle=x.fillStyle=s.c;x.lineWidth=s.w;x.lineCap=x.lineJoin='round';x.beginPath();if(p.length===1){x.arc(p[0][0],p[0][1],s.w/2,0,7);x.fill();return}x.moveTo(...p[0]);for(let i=1;i<p.length-1;i++)x.quadraticCurveTo(...p[i],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);x.lineTo(...p[p.length-1]);x.stroke()}
+function draw(){X.drawImage(bs,0,0);S.forEach(s=>line(X,s));if(cur)line(X,cur)}
+function ui(){$('#cn').textContent=E?'消しゴムを使用中':c;$('#er').setAttribute('aria-pressed',E);$('#er').className=E?'':'sub';$('#un').disabled=!S.length;$('#co').replaceChildren(...Object.keys(C).map(k=>{const b=el('button',{textContent:k,onclick:()=>{c=k;E=false;ui()}});b.style.setProperty('--c',C[k]);b.setAttribute('aria-pressed',!E&&k===c);return b}));$('#w').replaceChildren(...Object.keys(W).map(k=>{const b=el('button',{class:k===w?'':'sub',textContent:k,onclick:()=>{w=k;ui()}});b.setAttribute('aria-pressed',k===w);return b}))}
+const at=e=>{const r=cv.getBoundingClientRect(),b=cv.clientLeft;return[(e.clientX-r.left-b)*1200/cv.clientWidth,(e.clientY-r.top-b)*1200/cv.clientHeight]};
+cv.onpointerdown=e=>{if(pid!==null||e.button>0)return;e.preventDefault();pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(_){}cur={c:E?'#ffffff':C[c],w:W[w]*(E?1.8:1),p:[at(e)]};draw()};
+cv.onpointermove=e=>{if(e.pointerId!==pid||!cur)return;const v=e.getCoalescedEvents?e.getCoalescedEvents():[];(v.length?v:[e]).forEach(q=>cur.p.push(at(q)));draw()};
+cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId!==pid)return;pid=null;if(cur){S.push(cur);cur=null;dirty=true;if(S.length>20)line(Y,S.shift());draw();ui()}};
+$('#er').onclick=()=>{E=!E;ui()};$('#un').onclick=()=>{S.pop();draw();ui()};$('#cl').onclick=async()=>{if(await ask('絵を全部消しますか？ 元には戻せません。')){S=[];wipe(Y);dirty=false;draw();ui()}};
+$('#sv').onclick=()=>{const fin=u=>{const b=$('#pr'),a=el('a',{class:'btn',href:u,download:'お絵かき.png',textContent:'画像をダウンロード'});a.style.cssText='display:block;text-align:center;text-decoration:none';b.replaceChildren(el('p',{textContent:'iPhoneの方は、下の絵を長押しして「写真に保存」を選んでください。'}),el('img',{src:u,alt:'描いた絵'}),a);b.hidden=false;b.scrollIntoView();dirty=false};try{cv.toBlob(b=>{if(!b){fin(cv.toDataURL('image/png'));return}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);fin(url)},'image/png')}catch(e){toast('保存できませんでした。画面の写真（スクリーンショット）で残してください。')}};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});draw();ui()</script></body></html>

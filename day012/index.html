@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わが家の味らくらく分量電卓｜みやんのアプリ広場</title><meta name="description" content="作る人数を選ぶだけで、材料の量を計算します。">
+<meta property="og:title" content="わが家の味らくらく分量電卓｜みやんのアプリ広場"><meta property="og:description" content="作る人数を選ぶだけで、材料の量を計算します。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.pp{display:flex;align-items:center;gap:12px;justify-content:center}.pp button{width:84px;height:76px;font-size:36px;padding:0}.pp output{font-size:44px;font-weight:700;min-width:130px;text-align:center;color:var(--g)}table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:2px solid #e3ded0}td+td{text-align:right;font-size:28px;font-weight:700;color:var(--g);white-space:nowrap}.ing{border-top:2px solid #d9d4c3;padding:10px 0 16px}.qu{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.012</p><h1><span class="nb">わが家の味</span><span class="nb">らくらく分量電卓</span></h1><p class="lead">作る人数を選ぶだけで、材料の量を計算します。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<div id="v"><label for="s">① 料理を選ぶ</label><select id="s"></select><p id="b" class="note"></p><p class="lb">② 何人分作りますか？</p><div class="pp"><button id="m" aria-label="1人減らす">−</button><output id="n" aria-live="polite"></output><button id="p" aria-label="1人増やす">＋</button></div><h2>③ 必要な材料</h2><div class="box"><table><tbody id="t"></tbody></table></div><p id="mm" class="note"></p>
+<div class="row"><button class="sub" id="cp">材料をコピー</button><button class="sub" id="rs">元の人数に戻す</button></div><div class="row"><button id="nw">自分のレシピを足す</button><button class="sub" id="ed">このレシピを直す</button><button class="del" id="dl">このレシピを消す</button></div></div>
+<div id="em" class="box" hidden><p>レシピがありません。</p><div class="row"><button id="nw2">自分のレシピを足す</button><button class="sub" id="sm">見本を戻す</button></div></div>
+<form id="f" hidden><h2 id="fh"></h2><label for="fn">料理の名前</label><input id="fn" maxlength="40" autocomplete="off"><label for="fb">何人分のレシピですか？（1〜10）</label><input id="fb" inputmode="numeric" autocomplete="off"><p class="lb">材料</p><div id="fi"></div><button type="button" class="sub" id="ai" style="width:100%">材料の欄を増やす</button><p id="er" class="err" role="alert"></p><div class="row"><button>保存する</button><button type="button" class="sub" id="cx">やめる</button></div></form>
+<p class="note">人数に合わせて単純に計算した目安です。調味料や水分は、味を見ながら調整してください。加熱の時間は人数どおりには変わりません。見本の分量は一例です。レシピはこのスマホの中だけに残ります。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const K='hibiki-recipe-v1',U=['g','kg','ml','L','個','本','枚','大さじ','小さじ','カップ','丁','束','切れ','合'],SM=()=>[{id:'s1',n:'肉じゃが',b:2,i:[['じゃがいも',300,'g'],['牛肉',150,'g'],['玉ねぎ',1,'個'],['にんじん',.5,'本'],['だし汁',300,'ml'],['しょうゆ',2,'大さじ'],['みりん',2,'大さじ'],['砂糖',1,'大さじ']]},{id:'s2',n:'だし巻き卵',b:2,i:[['卵',3,'個'],['だし汁',60,'ml'],['しょうゆ',1,'小さじ'],['みりん',1,'小さじ']]},{id:'s3',n:'白みそのお雑煮',b:2,m:'おもちは小さく切って、よくかんで、ゆっくり召し上がってください。',i:[['丸もち',2,'個'],['白みそ',80,'g'],['だし汁',400,'ml'],['大根',80,'g'],['金時にんじん',40,'g'],['里いも',2,'個']]}];
+let L=load(K,SM(),v=>Array.isArray(v)&&v.every(r=>r&&r.id&&typeof r.n==='string'&&r.b>=1&&r.b<=10&&Array.isArray(r.i)&&r.i.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]>0))),c=L[0]?.id,n=L[0]?.b,E=null;const R=()=>L.find(r=>r.id===c),q=(x,u)=>{const v=String(Math.round((x+Number.EPSILON)*100)/100);return /さじ|カップ/.test(u)?u+v:v+u},calc=()=>R().i.map(([a,x,u])=>[a,q(x*n/R().b,u)]);
+function draw(){const h=!!L.length;$('#v').hidden=!h||!$('#f').hidden;$('#em').hidden=h||!$('#f').hidden;if(!h)return;const r=R();$('#s').replaceChildren(...L.map(x=>el('option',{value:x.id,textContent:x.n,selected:x.id===c})));$('#b').textContent=`元のレシピ：${r.b}人分`;$('#n').textContent=n+'人分';$('#m').disabled=n<=1;$('#p').disabled=n>=10;$('#t').replaceChildren(...calc().map(([a,v])=>el('tr',{},el('td',{textContent:a}),el('td',{textContent:v}))));$('#mm').textContent=r.m||''}
+$('#s').onchange=e=>{c=e.target.value;n=R().b;draw()};$('#m').onclick=()=>{n=Math.max(1,n-1);draw()};$('#p').onclick=()=>{n=Math.min(10,n+1);draw()};$('#rs').onclick=()=>{n=R().b;draw()};$('#cp').onclick=()=>copy(`${R().n}（${n}人分）\n`+calc().map(x=>x.join('　')).join('\n'));
+$('#dl').onclick=async()=>{if(await ask(`「${R().n}」のレシピを消しますか？`)){L=L.filter(r=>r.id!==c);c=L[0]?.id;n=L[0]?.b;save(K,L);draw()}};$('#sm').onclick=()=>{L=SM();c=L[0].id;n=L[0].b;save(K,L);draw()};
+let k=0;function ing(a='',x='',u='g'){const j=++k,d=el('div',{class:'ing'}),A=el('input',{id:'a'+j,value:a,maxLength:30}),X=el('input',{id:'x'+j,value:x,inputMode:'decimal'}),S=el('select',{id:'u'+j},...[...new Set([...U,u])].map(t=>el('option',{value:t,textContent:t,selected:t===u})));const lb=(t,e)=>{const l=el('label',{textContent:t});l.htmlFor=e.id;return l};d.append(lb('材料の名前',A),A,el('div',{class:'qu'},el('div',{},lb('量',X),X),el('div',{},lb('単位',S),S)),el('button',{type:'button',class:'del',textContent:'この材料を消す',onclick:()=>d.remove()}));d.lastChild.style.marginTop='12px';$('#fi').append(d)}
+function form(r){E=r?.id||null;$('#fh').textContent=r?'レシピを直す':'自分のレシピを足す';$('#fn').value=r?.n||'';$('#fb').value=r?.b||'';$('#fi').replaceChildren();r?r.i.forEach(x=>ing(...x)):(ing(),ing(),ing());$('#er').textContent='';$('#f').hidden=false;draw();$('#fh').scrollIntoView()}function shut(){$('#f').hidden=true;draw();scrollTo(0,0)}
+$('#nw').onclick=$('#nw2').onclick=()=>form();$('#ed').onclick=()=>form(R());$('#ai').onclick=()=>ing();$('#cx').onclick=shut;
+$('#f').onsubmit=e=>{e.preventDefault();const er=t=>$('#er').textContent=t,name=$('#fn').value.trim(),b=num($('#fb').value.trim());if(!name)return er('料理の名前を入れてください。');if(!Number.isInteger(b)||b<1||b>10)return er('何人分かを、1〜10の数字で入れてください。');const I=[];for(const d of $$('.ing')){const[a,x]=$$('input',d).map(v=>v.value.trim()),u=$('select',d).value;if(!a&&!x)continue;const v=num(x);if(!a||!(v>0))return er(a?`「${a}」の量を数字で入れてください。`:'材料の名前が空いている欄があります。');I.push([a,v,u])}if(!I.length)return er('材料を1つ以上入れてください。');const r={...(E?L.find(z=>z.id===E):{}),id:E||uid(),n:name,b,i:I};L=E?L.map(z=>z.id===E?r:z):[...L,r];c=r.id;n=b;save(K,L);shut();toast('保存しました')};draw()</script></body></html>

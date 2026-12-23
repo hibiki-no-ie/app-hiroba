@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指先ピアノ｜みやんのアプリ広場</title><meta name="description" content="楽譜が読めなくても大丈夫。光る鍵盤を順に押すと曲になります。">
+<meta property="og:title" content="指先ピアノ｜みやんのアプリ広場"><meta property="og:description" content="楽譜が読めなくても大丈夫。光る鍵盤を順に押すと曲になります。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+#kb{display:flex;gap:3px;background:var(--g);padding:8px 6px;border-radius:14px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#kb button{flex:1;min-width:0;height:230px;padding:0 0 12px;border:0;border-radius:0 0 9px 9px;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:21px;white-space:nowrap;letter-spacing:-.12em}#kb button.on{background:#b9d8c6}#kb button.nx{background:#ffd84a}#kb button.nx::before{content:"▼";font-size:24px}#gd{font-size:28px;font-weight:700;color:var(--g);line-height:1.4;min-height:80px}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.011</p><h1><span class="nb">指先</span><span class="nb">ピアノ</span></h1><p class="lead">楽譜が読めなくても大丈夫。光る鍵盤を順に押すと曲になります。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<p class="lb">弾きかた</p><div class="row" id="so"></div><div id="gd" class="box" role="status"></div>
+<div id="kb" role="group" aria-label="鍵盤"></div>
+<p class="lb">音色</p><div class="row" id="to"></div>
+<p class="note" id="au"></p><p class="note">音が出ないときは、スマホの音量と消音（マナー）モードを確かめてください。横向きにすると、鍵盤が広くなります。音は本物の楽器の録音ではなく、アプリが作った音です。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const F=[['ド',261.63],['レ',293.66],['ミ',329.63],['ファ',349.23],['ソ',392],['ラ',440],['シ',493.88],['ド',523.25]],SG={'自由に弾く':null,'きらきら星':'11556654433221 55443325544332 11556654433221'.replace(/ /g,''),'喜びの歌':'334554321123322334554321123211'};let so='自由に弾く',to='ピアノ風',i=0,A=null,live=[];
+function snd(f){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('#au').textContent='この端末では音が出せませんが、鍵盤の案内は使えます。';return}try{A=A||new AC;if(A.state!=='running')A.resume();while(live.length>=6){const o=live.shift();o.g.gain.cancelScheduledValues(A.currentTime);o.g.gain.setTargetAtTime(0,A.currentTime,.02);o.s.forEach(x=>x.stop(A.currentTime+.15))}
+const t=A.currentTime,g=A.createGain(),P={'ピアノ風':[[1,.6,'triangle'],[2,.2,'sine'],[3,.08,'sine']],'オルゴール風':[[2,.6,'sine'],[6,.12,'sine']],'電子音':[[1,.28,'square']]}[to],len=to==='電子音'?.6:1.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+len);g.connect(A.destination);const o={g,s:[]};P.forEach(([m,v,ty])=>{const s=A.createOscillator(),h=A.createGain();s.type=ty;s.frequency.value=f*m;h.gain.value=v;s.connect(h).connect(g);s.start(t);s.stop(t+len+.05);o.s.push(s)});o.s[0].onended=()=>{g.disconnect();live=live.filter(x=>x!==o)};live.push(o)}catch(e){$('#au').textContent='音を出せませんでした。鍵盤の案内は使えます。'}}
+const nx=()=>SG[so]&&i<SG[so].length?+SG[so][i]-1:-1,nm=k=>k===7?'高いド':F[k][0];
+function hit(k){snd(F[k][1]);const b=$$('#kb button')[k];b.classList.add('on');setTimeout(()=>b.classList.remove('on'),180);if(k===nx()){i++;gd()}}
+function gd(){const n=nx();$$('#kb button').forEach((b,k)=>b.classList.toggle('nx',k===n));$('#gd').textContent=!SG[so]?'好きな鍵盤をどうぞ':n<0?'最後まで弾けました！ すばらしい演奏です。':`次は「${nm(n)}」（${i+1}／${SG[so].length}）`;}
+const pick=(id,L,cur,fn)=>$(id).replaceChildren(...L.map(k=>{const b=el('button',{class:k===cur?'':'sub',textContent:k,onclick:()=>fn(k)});b.setAttribute('aria-pressed',k===cur);return b}));
+function ui(){pick('#so',Object.keys(SG),so,k=>{so=k;i=0;ui()});pick('#to',['ピアノ風','オルゴール風','電子音'],to,k=>{to=k;ui()});gd()}
+F.forEach(([n],k)=>{const b=el('button',{type:'button'},el('span',{textContent:n}));b.setAttribute('aria-label',nm(k));b.onpointerdown=e=>{e.preventDefault();hit(k)};b.onclick=e=>{if(e.detail===0)hit(k)};$('#kb').append(b)});addEventListener('keydown',e=>{if(!e.repeat&&/^[1-8]$/.test(e.key))hit(e.key-1)});ui()</script></body></html>
