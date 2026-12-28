@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>干支早見カード｜みやんのアプリ広場</title><meta name="description" content="西暦の年を入れると、その年の十二支がわかります。">
+<meta property="og:title" content="干支早見カード｜みやんのアプリ広場"><meta property="og:description" content="西暦の年を入れると、その年の十二支がわかります。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.no,.note,button,footer{font-size:22px}#i{font-size:36px;font-weight:700;text-align:center}#cd{text-align:center}#yy{font-size:32px;font-weight:700;margin:0}#k{font-size:150px;line-height:1.2;color:var(--g);font-weight:700;font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif}#r{font-size:36px;font-weight:700;margin:0;line-height:1.4}table{width:100%;border-collapse:collapse;font-size:24px}td{white-space:nowrap;padding:8px 4px;border-bottom:2px solid #e3ded0}td:last-child{text-align:right;font-weight:700;color:var(--g)}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.017</p><h1><span class="nb">干支</span><span class="nb">早見カード</span></h1><p class="lead">西暦の年を入れると、その年の十二支がわかります。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<form id="f"><label for="i">西暦の年（1900〜2100）</label><input id="i" inputmode="numeric" maxlength="6" autocomplete="off"><p id="er" class="err" role="alert"></p><button style="width:100%">十二支を見る</button></form>
+<div id="cd" class="box" aria-live="polite"><p id="yy"></p><div id="k"></div><p id="r"></p></div>
+<div class="row"><button class="sub" id="pv">← 前の年</button><button class="sub" id="nx">次の年 →</button></div>
+<h2><span class="nb">同じ十二支の年</span></h2><p id="sm" class="box"></p>
+<h2>十二支の順番</h2><div class="box"><table><tbody id="t"></tbody></table></div>
+<p class="note">1月1日に切り替わる、年賀状などで使われる一般的な数え方です。占いなどでは、立春（2月はじめ）で切り替える数え方もあります。入力した年は保存しません。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const E=[['子','ね','ねずみ'],['丑','うし','うし'],['寅','とら','とら'],['卯','う','うさぎ'],['辰','たつ','りゅう'],['巳','み','へび'],['午','うま','うま'],['未','ひつじ','ひつじ'],['申','さる','さる'],['酉','とり','にわとり'],['戌','いぬ','いぬ'],['亥','い','いのしし']],A=1900,Z=2100,ix=y=>(y-4)%12;let y=Math.min(Z,Math.max(A,new Date().getFullYear()));
+function draw(){const e=E[ix(y)];$('#yy').textContent=y+'年は';$('#k').textContent=e[0];$('#r').textContent=`${e[1]}年`+(e[1]===e[2]?'':`・${e[2]}`);$('#pv').disabled=y<=A;$('#nx').disabled=y>=Z;$('#sm').textContent=[-36,-24,-12,12,24].map(d=>y+d).filter(v=>v>=A&&v<=Z).map(v=>v+'年').join('、')}
+$('#f').onsubmit=e=>{e.preventDefault();const v=num($('#i').value.trim().replace(/年$/,''));if(!Number.isInteger(v)||v<A||v>Z){$('#er').textContent='1900〜2100の数字で入れてください。（例：1965）';return}$('#er').textContent='';y=v;document.activeElement?.blur();draw();$('#cd').scrollIntoView({block:'center'})};
+const mv=d=>{y=Math.min(Z,Math.max(A,y+d));$('#i').value=y;$('#er').textContent='';draw()};$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);$('#t').append(...E.map((e,i)=>el('tr',{},el('td',{textContent:i+1}),el('td',{textContent:`${e[0]}（${e[1]}）`}),el('td',{textContent:e[2]}))));$('#i').value=y;draw()</script></body></html>

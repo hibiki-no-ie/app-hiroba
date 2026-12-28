@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年越しそばタイマー｜みやんのアプリ広場</title><meta name="description" content="ゆで時間を、大きな数字と色でお知らせします。">
+<meta property="og:title" content="年越しそばタイマー｜みやんのアプリ広場"><meta property="og:description" content="ゆで時間を、大きな数字と色でお知らせします。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.no,.note,button,footer{font-size:22px}.qu{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qu input{font-size:36px;font-weight:700;text-align:center}#bd{text-align:center;border-radius:18px;border:3px solid var(--g);background:#fff;padding:18px 8px;margin:14px 0}#tm{font-size:92px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;color:var(--g)}#ms{font-size:28px;font-weight:700;margin:0;line-height:1.4}#bd.near{background:#ffe27a;border-color:#8A6414}#bd.near #tm{color:#1d2b26}#bd.done{background:#9b2c1f;border-color:#9b2c1f;color:#fff}#bd.done #tm{color:#fff}.row button{min-height:72px;font-size:26px}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.015</p><h1><span class="nb">年越しそば</span><span class="nb">タイマー</span></h1><p class="lead">ゆで時間を、大きな数字と色でお知らせします。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<p class="box" style="margin-top:0"><strong>火のそばを離れないでください。</strong><br>この画面を開いたまま使います。画面を閉じたり、ほかのアプリに切り替えたりすると、お知らせの音は鳴りません。</p>
+<div id="f"><p>おそばの袋に書いてある、ゆで時間を入れてください。</p><div class="qu"><div><label for="m">分</label><input id="m" inputmode="numeric" maxlength="2" autocomplete="off"></div><div><label for="s">秒</label><input id="s" inputmode="numeric" maxlength="2" autocomplete="off"></div></div><p id="er" class="err" role="alert"></p></div>
+<div id="bd"><div id="tm" role="timer" aria-live="off"></div><p id="ms" role="status"></p></div>
+<div class="row"><button id="go">スタート</button><button id="cx" class="del">取り消す</button></div>
+<button id="sd" class="sub" style="width:100%"></button>
+<p class="note">マナーモードのときや音量が小さいときは、音が聞こえないことがあります。画面の色と文字でも確かめてください。最後に入れた時間は、このスマホの中だけに残ります。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const K='hibiki-soba-timer-v1',H=3600000;let D=load(K,{m:'',s:'',q:true,e:0,r:0},v=>v&&typeof v.m==='string'&&typeof v.s==='string'&&typeof v.q==='boolean'&&Number.isFinite(v.e)&&Number.isFinite(v.r)&&v.r>=0&&v.r<=H),st='idle',ac=null,lk=null,bz=[];
+const left=()=>st==='run'?Math.max(0,D.e-Date.now()):D.r,put=()=>save(K,D);
+async function awake(on){try{if(on&&!lk&&navigator.wakeLock){lk=await navigator.wakeLock.request('screen');lk.onrelease=()=>lk=null;if(st!=='run')awake(false)}else if(!on&&lk){const x=lk;lk=null;await x.release()}}catch(e){lk=null}}
+function hush(){bz.forEach(o=>{try{o.stop()}catch(e){}});bz=[]}
+function arm(){if(!D.q)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){ac=null}}
+function ring(n){if(!D.q||!ac)return;hush();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.05+i*.7;o.frequency.value=i%2?1047:880;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55);bz.push(o)}}
+function draw(){const t=Math.ceil(left()/1000),n=st==='run'&&t<=30;$('#bd').className=st==='done'?'done':n?'near':'';const x=st==='idle'?pre():t;$('#tm').textContent=`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;const g=st==='done'?'時間です！ おそばを確かめてください。':st==='pause'?'一時停止中':n?'もうすぐです':st==='run'?'ゆでています':'時間を入れてスタート';if($('#ms').textContent!==g)$('#ms').textContent=g;$('#f').hidden=st!=='idle';$('#go').textContent={idle:'スタート',run:'一時停止',pause:'再開する',done:'終わる'}[st];$('#cx').hidden=st==='idle'||st==='done';$('#sd').textContent=D.q?'お知らせの音：入':'お知らせの音：切';$('#sd').setAttribute('aria-pressed',D.q);document.title=(st==='run'?$('#tm').textContent+' ':'')+'年越しそばタイマー｜みやんのアプリ広場'}
+const get=k=>{const v=$(k).value.trim();return v?num(v):0},pre=()=>{const m=get('#m'),s=get('#s');return Number.isInteger(m)&&Number.isInteger(s)&&m<60&&s<60?m*60+s:0};
+function tick(){if(st==='run'&&D.e<=Date.now()){st='done';D.e=D.r=0;put();awake(false);ring(10)}draw()}
+function idle(){hush();st='idle';D.e=D.r=0;put();awake(false);$('#er').textContent='';draw()}
+function run(ms){D.e=Date.now()+ms;D.r=0;st='run';put();arm();awake(true);draw()}
+$('#go').onclick=()=>{if(st==='run'){D.r=Math.max(1,left());D.e=0;st='pause';put();awake(false);return draw()}if(st==='pause')return run(D.r);if(st==='done')return idle();const m=get('#m'),s=get('#s'),ok=x=>Number.isInteger(x)&&x<60;if(!ok(m)||!ok(s)){$('#er').textContent='分と秒は、0〜59の数字で入れてください。';return}if(m+s===0){$('#er').textContent='1秒以上の時間を入れてください。';return}$('#er').textContent='';D.m=$('#m').value.trim();D.s=$('#s').value.trim();document.activeElement?.blur();run((m*60+s)*1000);$('#bd').scrollIntoView({block:'center'})};
+$('#cx').onclick=idle;$('#sd').onclick=()=>{D.q=!D.q;put();if(D.q){arm();ring(1)}else hush();draw()};$('#m').oninput=$('#s').oninput=()=>{$('#er').textContent='';draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(st==='run')awake(true)}});$('#m').value=D.m;$('#s').value=D.s;if(D.e>0&&D.e-Date.now()<=H&&Date.now()-D.e<=H)st='run';else if(D.r>0)st='pause';else D.e=0;tick();setInterval(tick,200)</script></body></html>

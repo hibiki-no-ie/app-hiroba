@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昭和の思い出クイズ｜みやんのアプリ広場</title><meta name="description" content="懐かしい昭和の三択クイズ。全5問、時間制限はありません。">
+<meta property="og:title" content="昭和の思い出クイズ｜みやんのアプリ広場"><meta property="og:description" content="懐かしい昭和の三択クイズ。全5問、時間制限はありません。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+#a{display:grid;gap:12px}#a button{min-height:68px;text-align:left}#q{font-size:26px;font-weight:700;line-height:1.5}.res{font-size:28px;font-weight:700}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.003</p><h1><span class="nb">昭和の</span><span class="nb">思い出クイズ</span></h1><p class="lead">懐かしい昭和の三択クイズ。全5問、時間制限はありません。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<div id="s" class="box"><p>20問の中から5問が出ます。1問20点、100点満点です。</p><button id="go" style="width:100%">はじめる</button></div>
+<div id="g" hidden><p id="n" class="no"></p><p id="q" tabindex="-1"></p><div id="a"></div><div id="r" class="box" aria-live="polite" hidden></div><button id="nx" style="width:100%" hidden></button></div>
+<div id="e" class="box" hidden><p class="done" id="sc"></p><p id="ms"></p><button id="ag" style="width:100%">もう一度あそぶ</button></div>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const Q=[
+['東京タワーが完成したのは、いつ？',['昭和33年','昭和39年','昭和45年'],'昭和33年（1958年）です。高さは333メートル。'],
+['東海道新幹線が開業したのは、いつ？',['昭和39年','昭和30年','昭和47年'],'昭和39年（1964年）10月1日。東京オリンピックの直前でした。'],
+['昭和39年の東京オリンピック。開会式は何月何日？',['10月10日','5月5日','8月15日'],'10月10日です。この日は、のちに「体育の日」になりました。'],
+['大阪万博の「太陽の塔」をデザインした芸術家は？',['岡本太郎','黒澤明','手塚治虫'],'岡本太郎さんです。万博は昭和45年（1970年）に開かれました。'],
+['昭和30年代「三種の神器」と呼ばれたのは、白黒テレビ・洗濯機と、あと一つは？',['冷蔵庫','掃除機','扇風機'],'電気冷蔵庫です。当時の家庭のあこがれでした。'],
+['昭和40年代の「3C」は、カラーテレビ・クーラーと、あと一つは？',['車（カー）','カメラ','カセット'],'車（カー）です。頭文字のCをとって「3C」と呼ばれました。'],
+['アポロ11号が、初めて人類を月面に着陸させたのはいつ？',['昭和44年','昭和34年','昭和54年'],'昭和44年（1969年）7月、人類が初めて月面に降り立ちました。'],
+['坂本九さんの「上を向いて歩こう」。アメリカでは何という題名で大ヒットした？',['スキヤキ','フジヤマ','サクラ'],'「スキヤキ（SUKIYAKI）」です。昭和38年、全米1位になりました。'],
+['世界で初めてのインスタントラーメン「チキンラーメン」が発売されたのは？',['昭和33年','昭和46年','昭和25年'],'昭和33年（1958年）8月25日です。'],
+['「カップヌードル」が発売されたのは？',['昭和46年','昭和33年','昭和58年'],'昭和46年（1971年）です。お湯の出る自動販売機でも売られました。'],
+['日本で最初の一万円札に描かれた人物は？',['聖徳太子','福沢諭吉','伊藤博文'],'聖徳太子です。昭和33年（1958年）12月1日に発行されました。'],
+['沖縄が日本に復帰したのは、いつ？',['昭和47年','昭和27年','昭和60年'],'昭和47年（1972年）5月15日です。'],
+['青函トンネルが結んでいるのは、北海道とどこ？',['青森県','秋田県','岩手県'],'青森県です。昭和63年（1988年）3月13日に開業しました。'],
+['昭和63年に開通した瀬戸大橋。香川県とどこを結ぶ？',['岡山県','広島県','兵庫県'],'岡山県です。昭和63年（1988年）4月10日に開通しました。'],
+['日本人で初めてノーベル賞を受けたのは？',['湯川秀樹','川端康成','野口英世'],'湯川秀樹さんです。昭和24年（1949年）に物理学賞を受けました。'],
+['昭和47年に、冬のオリンピックが開かれた街は？',['札幌','長野','盛岡'],'札幌です。スキージャンプ70m級で、日本勢が金・銀・銅を獲得しました。'],
+['昭和54年にソニーが発売した、歩きながら音楽を聴ける機械は？',['ウォークマン','トランジスタラジオ','ジュークボックス'],'ウォークマンです。値段は3万3,000円でした。'],
+['昭和58年に任天堂が発売した、家庭用ゲーム機は？',['ファミリーコンピュータ','ゲームボーイ','スーパーファミコン'],'ファミリーコンピュータ、「ファミコン」です。'],
+['昭和58年に東京ディズニーランドが開園したのは、何県？',['千葉県','東京都','神奈川県'],'千葉県の浦安市です。昭和58年（1983年）4月15日に開園しました。'],
+['昭和47年に上野動物園へやって来たパンダの名前は？',['カンカンとランラン','シャンシャンとリーリー','トントンとユウユウ'],'カンカンとランランです。昭和47年（1972年）10月28日に到着しました。']];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let S,i,p,ans;
+function start(){S=sh(Q).slice(0,5);i=0;p=0;$('#s').hidden=$('#e').hidden=true;$('#g').hidden=false;show()}
+function show(){ans=false;const[q,o]=S[i];$('#n').textContent=`第${i+1}問 ／ 全5問`;$('#q').textContent=q;$('#r').hidden=$('#nx').hidden=true;$('#a').replaceChildren(...sh(o).map(t=>el('button',{type:'button',class:'sub',textContent:t,onclick:()=>pick(t)})));$('#q').focus()}
+function pick(t){if(ans)return;ans=true;const[,o,x]=S[i],ok=t===o[0];if(ok)p+=20;$$('#a button').forEach(b=>{b.disabled=true;if(b.textContent===o[0]){b.style.opacity=1;b.className='';b.textContent='○ '+o[0]}else if(b.textContent===t)b.textContent='× '+t});$('#r').replaceChildren(el('div',{class:'res',textContent:ok?'○ 正解です！':'× 残念！ 正解は「'+o[0]+'」'}),el('div',{textContent:x}));$('#r').hidden=$('#nx').hidden=false;$('#nx').textContent=i<4?'次の問題へ':'結果を見る'}
+$('#nx').onclick=()=>{if(++i<5)show();else{$('#g').hidden=true;$('#e').hidden=false;$('#sc').textContent=p+'点';$('#ms').textContent=p===100?'満点です！ お見事。':p>=60?'さすがです。あの頃の思い出話に、花が咲きそうですね。':'また挑戦してください。毎回ちがう問題が出ます。'}};$('#go').onclick=$('#ag').onclick=start</script></body></html>

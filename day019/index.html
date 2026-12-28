@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>思い出のお題箱｜みやんのアプリ広場</title><meta name="description" content="家族の昔話がはずむ、お題カードを引けます。">
+<meta property="og:title" content="思い出のお題箱｜みやんのアプリ広場"><meta property="og:description" content="家族の昔話がはずむ、お題カードを引けます。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.no,.note,button,footer{font-size:22px}#cd{min-height:270px;display:grid;place-items:center;text-align:center;border:4px solid var(--g);border-radius:20px;background:#fff;padding:20px;margin:14px 0}#q{font-size:32px;font-weight:700;line-height:1.5;margin:0;color:var(--g)}#nx,#go,#ag{width:100%;min-height:80px;font-size:28px}#ct{font-weight:700;text-align:center;margin:0}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.019</p><h1><span class="nb">思い出の</span><span class="nb">お題箱</span></h1><p class="lead">家族の昔話がはずむ、お題カードを引けます。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<div id="s" class="box"><p>お題は20枚。引いた人が、思い出を話してください。答えにくいお題は、パスして大丈夫です。</p><button id="go">お題を引く</button></div>
+<div id="g" hidden><p id="ct"></p><div id="cd" aria-live="polite"><p id="q"></p></div><button id="nx">次のお題へ</button><div class="row"><button class="sub" id="bk">ひとつ戻る</button><button class="sub" id="ps">パスする</button></div></div>
+<div id="e" class="box" hidden><p class="done">20枚、全部引きました</p><p>ゆっくりお話しできましたか？ もう一度まぜて、はじめから引けます。</p><button id="ag">もう一度まぜて引く</button><button class="sub" id="b2" style="width:100%;margin-top:12px">最後のお題に戻る</button></div>
+<p class="note">答えを入力するところはありません。お話の内容を、記録したり送ったりすることもありません。</p>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+const Q=['給食で好きだったものは？','子どものころ、夢中になった遊びは？','よく通った駄菓子屋さんやお店は？','お正月の楽しみは何でしたか？','子どものころのあだ名は？','初めて自分で買ったものは？','思い出に残っている旅行は？','学校で好きだった授業は？','子どものころ、好きだったおやつは？','夏休みの一番の思い出は？','昔、よく見ていたテレビ番組は？','若いころに流行っていた服や髪型は？','初めて作った料理は？','お祭りで楽しみだったものは？','昔、飼ってみたかった生き物は？','子どものころ、なりたかったものは？','家にあった、懐かしい道具は？','思わず笑ってしまう失敗談は？','昔、よく歌っていた歌は？','今、もう一度行ってみたい場所は？'];let O=[],i=0;
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function draw(){const end=i>=O.length;$('#s').hidden=true;$('#g').hidden=end;$('#e').hidden=!end;if(end)return;$('#q').textContent=O[i];$('#ct').textContent=`${i+1}枚目 ／ 全${O.length}枚`;$('#bk').disabled=i<1;$('#nx').textContent=i<O.length-1?'次のお題へ':'お題を終わる'}
+const start=()=>{const l=O[O.length-1];O=mix(Q);if(O[0]===l)O.push(O.shift());i=0;draw()},go=d=>{i=Math.min(O.length,Math.max(0,i+d));draw()};$('#go').onclick=$('#ag').onclick=start;$('#nx').onclick=$('#ps').onclick=()=>go(1);$('#bk').onclick=$('#b2').onclick=()=>go(-1)</script></body></html>
