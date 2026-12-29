@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打ち合わせメモ帳｜みやんのアプリ広場</title><meta name="description" content="今日連絡する人は黄色、忘れたらあかんことは赤で分かります。">
+<meta property="og:title" content="打ち合わせメモ帳｜みやんのアプリ広場"><meta property="og:description" content="今日連絡する人は黄色、忘れたらあかんことは赤で分かります。">
+<style>:root{--g:#20483D;--iv:#FAF7EF;--gold:#8A6414;--ln:#7d958b;--red:#9b2c1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--iv);color:#1d2b26;font:22px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:14px 18px 40px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;color:var(--g);line-height:1.4;font-feature-settings:"palt"}
+h1{font-size:36px;margin:2px 0 8px}h2{font-size:28px;margin:30px 0 10px}.nb{display:inline-block}
+.back{color:var(--g);display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.no{margin:0;font-size:20px;color:var(--gold);font-weight:700}.lead{margin:0 0 18px}p,.d{word-break:auto-phrase;text-wrap:pretty}#u,#z,#w,#s.row{gap:8px}#u>*,#z>*,#w>*,#s.row>*{flex-basis:90px}
+button,.btn{font:inherit;font-weight:700;line-height:1.35;min-height:60px;padding:8px 6px;font-size:21px;text-wrap:balance;word-break:auto-phrase;border-radius:14px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:#fff;color:var(--g)}button.del{background:#fff;color:var(--red);border-color:var(--red)}
+button[aria-pressed=true]{background:var(--g);color:#fff}button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #d08a00;outline-offset:3px}
+label,.lb{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:#111}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.row>*{flex:1 1 140px}
+.box,.card{background:#fff;border:2px solid #d9d4c3;border-radius:16px;padding:16px;margin:14px 0}
+.note{font-size:20px;color:#44544e}.err{color:var(--red);font-weight:700;margin:8px 0}
+ul.l{list-style:none;padding:0;margin:0}.done{text-align:center;font-size:30px;font-weight:700;color:var(--g)}
+progress{width:100%;height:22px;accent-color:var(--g)}
+footer{margin-top:40px;border-top:2px solid #d9d4c3;padding-top:8px;font-size:20px}
+dialog{border:3px solid var(--g);border-radius:18px;padding:22px;max-width:min(92vw,480px);background:#fff;color:inherit}dialog::backdrop{background:#0008}dialog p{margin:0 0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:560px;background:#111;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:99}
+.no,.note,button,.btn,footer{font-size:22px}.lead{margin-bottom:10px}
+#sum{font-weight:700;margin:0 0 12px}#add,#bk{width:100%}#warn{color:var(--red);font-weight:700}
+.bar{display:grid;gap:12px;margin-top:16px}.tabs,.act,.quick,.end{display:flex;flex-wrap:wrap;gap:10px}.tabs button,.act button,.quick button{padding-inline:16px}
+.card.due{background:#ffe14a;border-color:#b89600}.card.fin{color:#44544e}
+.top{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;justify-content:space-between}.who{font-size:28px;font-weight:700}.due .when{font-weight:700}
+.card p{margin:8px 0;white-space:pre-wrap}.card .red{background:#b3261e;color:#fff;font-weight:700;border-radius:10px;padding:8px 14px}
+.act,.quick{margin-top:12px}.end{margin-top:20px}.end .go{flex:1 1 180px}.end button{padding-inline:18px}
+.cal{display:inline-flex;align-items:center;min-height:60px;padding:8px 16px;border:2px solid var(--g);border-radius:14px;background:#fff;color:var(--g);font-weight:700;text-decoration:none}
+#sample{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}#clr{padding-inline:16px}
+#ed,#bd{width:min(640px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;padding:18px}#ed h2,#bd h2{margin:0}#e-memo{border-color:var(--red)}#err{color:var(--red);font-weight:700}
+#toast{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:start}#toast button{background:#fff;color:#111;padding-inline:14px;flex:none}</style></head><body><main>
+<a class="back" href="../index.html">← アプリ広場へ戻る</a>
+<p class="no">みやんのアプリ広場 No.020</p><h1><span class="nb">打ち合わせ</span><span class="nb">メモ帳</span></h1><p class="lead">今日連絡する人は黄色、忘れたらあかんことは赤で分かります。</p>
+<noscript><p class="box">このアプリを使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+<div class="box"><p id="sum"></p><button id="add">打ち合わせを書く</button></div><p id="warn" hidden>この端末では保存できません。画面を閉じると消えます。</p>
+<div class="bar"><input id="q" type="search" placeholder="名前や内容でさがす" aria-label="名前や内容でさがす"><div class="tabs" id="tabs"></div></div>
+
+<div id="sample" hidden><span>「見本」の3件は使い方の例です。</span><button class="sub" id="clr">見本を消す</button></div>
+<div id="list"></div>
+<div class="row"><button class="sub" id="bk">控えを取る・戻す</button></div><p class="note">書いた内容は、この端末のブラウザの中だけに保存されます。響の家やほかの人には見えません。「Googleカレンダーに入れる」を押したときだけ、その1件の内容がGoogleの画面に渡ります。</p>
+<div id="toast" role="status" hidden><span></span><button hidden>元に戻す</button></div>
+
+<dialog id="ed" aria-labelledby="ed-t"><form id="f" novalidate>
+<h2 id="ed-t"></h2>
+<label for="e-date">打ち合わせした日</label><input id="e-date" type="date">
+<label for="e-who">相手の名前</label><input id="e-who" autocomplete="off">
+<label for="e-body">打ち合わせの内容</label><textarea id="e-body" rows="4"></textarea>
+<label for="e-memo">忘れたらあかんこと（赤で出ます）</label><textarea id="e-memo" rows="2"></textarea>
+<label for="e-call">次に連絡する日（その日に黄色になります）</label><input id="e-call" type="date">
+<div class="quick" id="quick"><button type="button" class="sub" data-d="0">今日</button><button type="button" class="sub" data-d="1">明日</button><button type="button" class="sub" data-d="7">1週間後</button><button type="button" class="sub" data-d="">なし</button></div>
+<p id="err" role="alert" hidden>相手の名前を入れてください。</p>
+<div class="end"><button class="go">保存する</button><button type="button" class="sub" id="cancel">やめる</button><button type="button" class="del" id="del">削除</button></div>
+</form></dialog>
+<dialog id="bd" aria-labelledby="bd-t"><h2 id="bd-t">控えを取る・戻す</h2>
+<p>記録は、いま使っているこのブラウザの中だけに保存されます。スマホとパソコンでは別々です。</p>
+<div class="end"><button class="go" id="copy">控えをコピーする</button></div>
+<p>コピーした文字は、メモやメールに貼って残してください。</p>
+<label for="b-in">控えを戻す・別の機械に移す（ここに貼り付け）</label><textarea id="b-in" rows="4"></textarea>
+<div class="end"><button id="restore">この控えを読み込む</button><button class="sub" id="bclose">閉じる</button></div>
+<p id="bmsg" role="status"></p></dialog>
+<footer><a class="back" href="../index.html">← アプリ広場へ戻る</a><p>© 合同会社 響の家</p></footer></main>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e[a]=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}for(const c of k)e.append(c);return e}
+let _tt;function toast(m){let t=$('#toast');if(!t){t=el('div',{id:'toast'});t.setAttribute('role','status');document.body.append(t)}t.hidden=false;t.textContent=m;clearTimeout(_tt);_tt=setTimeout(()=>t.hidden=true,4000)}
+function load(k,def,ok){try{const v=JSON.parse(localStorage.getItem(k));return v!==null&&ok(v)?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('この端末では保存できませんでした。画面を閉じると消えます。');return false}}
+function ask(msg,yes='はい、消す'){return new Promise(r=>{const d=el('dialog');if(!d.showModal)return r(confirm(msg));let a=false;d.append(el('p',{textContent:msg}),el('div',{class:'row'},el('button',{type:'button',class:'sub',textContent:'やめる',onclick:()=>d.close()}),el('button',{type:'button',textContent:yes,onclick:()=>{a=true;d.close()}})));d.onclose=()=>{d.remove();r(a)};document.body.append(d);d.showModal()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(t)?Number(t):NaN};
+async function copy(t,ta){try{await navigator.clipboard.writeText(t);toast('コピーしました');return}catch(e){}const x=el('textarea',{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'コピーしました':'コピーできませんでした。文字を長押しして選び、コピーしてください。')}
+
+{
+const $=i=>document.getElementById(i),KEY='hibiki-uchiawase-v1';
+const iso=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const show=s=>{const d=day(s);return (d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const okDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)?s:'';
+const clean=r=>({id:String(r.id||uid()),date:okDate(r.date),who:String(r.who||''),body:String(r.body||''),memo:String(r.memo||''),call:okDate(r.call),done:r.done===true,sample:r.sample===true});
+let rows,tab='all',editing=null,timer,undo;
+const sample=()=>[
+ {who:'見本A さん',date:iso(-7),body:'セミナーの日程を相談。候補は1月後半。',memo:'会場の予約を先に取る',call:iso(0)},
+ {who:'見本B さん',date:iso(-4),body:'チラシの内容を確認。',memo:'',call:iso(8)},
+ {who:'見本C さん',date:iso(-11),body:'見積もりの説明。',memo:'',call:iso(-1),done:true}].map(r=>clean({...r,sample:true}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rows));$('warn').hidden=true}catch{$('warn').hidden=false}};
+const load=()=>{try{const s=localStorage.getItem(KEY);if(s){rows=JSON.parse(s).map(clean);return}}catch{}
+ if(!rows){rows=sample();save()}};
+const due=r=>!r.done&&r.call&&r.call<=iso();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(x,f,c)=>{const b=el('button',c,x);b.onclick=f;return b};
+const toast=(m,back)=>{clearTimeout(timer);undo=back;$('toast').children[0].textContent=m;$('toast').children[1].hidden=!back;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)};
+$('toast').children[1].onclick=()=>{undo?.();$('toast').hidden=true;save();draw()};
+
+const TABS=[['all','すべて',()=>true],['due','今日連絡',due],['memo','忘れたらあかん',r=>!!r.memo],['done','連絡済み',r=>r.done]];
+// Googleカレンダーの登録画面を、連絡する日の朝9時で開く
+const gcal=r=>{const d=r.call.replaceAll('-',''),t=[r.memo&&'忘れたらあかんこと：'+r.memo,r.body&&'打ち合わせの内容：'+r.body].filter(Boolean).join('\n').slice(0,900);
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:r.who+'に連絡',dates:`${d}T090000/${d}T091500`,details:t})};
+const card=r=>{
+ const c=el('article','card'+(due(r)?' due':'')+(r.done?' fin':'')),t=el('div','top');
+ let w='連絡する日：なし';
+ if(r.done)w='連絡済み';
+ else if(r.call){const n=Math.round((day(iso())-day(r.call))/864e5);w=n===0?'今日連絡する':n>0?`連絡が${n}日過ぎています（${show(r.call)}）`:`${show(r.call)}に連絡`}
+ t.append(el('span','who',r.who),el('span','when',w));c.append(t);
+ if(r.memo)c.append(el('p','red',r.memo));
+ if(r.body)c.append(el('p','',r.body));
+ if(r.date)c.append(el('div','when','打ち合わせ：'+show(r.date)));
+ const a=el('div','act');
+ a.append(btn(r.done?'まだに戻す':'連絡した',()=>{const o=r.done;r.done=!o;save();draw();toast(r.who+(o?'を「まだ」に戻しました':'を連絡済みにしました'),()=>{const x=rows.find(y=>y.id===r.id);if(x)x.done=o})},due(r)?'go':'sub'),btn('直す',()=>open(r),'sub'));
+ if(r.call&&!r.done){const g=el('a','cal','Googleカレンダーに入れる');g.href=gcal(r);g.target='_blank';g.rel='noopener noreferrer';a.append(g)}
+ c.append(a);return c};
+const draw=()=>{
+ const n=rows.filter(due);
+ $('sum').textContent=n.length?`今日連絡する人：${n.length}人（${n.slice(0,3).map(r=>r.who).join('、')}${n.length>3?' ほか':''}）`:'今日連絡する人はいません';
+ $('tabs').replaceChildren(...TABS.map(([k,x,f])=>{const b=btn(`${x} ${rows.filter(f).length}`,()=>{tab=k;draw()},'sub');b.setAttribute('aria-pressed',tab===k);return b}));
+ $('sample').hidden=!rows.some(r=>r.sample);
+ const q=$('q').value.trim().toLowerCase(),hit=rows.filter(TABS.find(t=>t[0]===tab)[2]).filter(r=>!q||[r.who,r.body,r.memo].join(' ').toLowerCase().includes(q));
+ const by=(a,b)=>(a.call||'9999').localeCompare(b.call||'9999')||b.date.localeCompare(a.date);
+ const out=[];
+ for(const[h,g]of[['今日連絡する人',hit.filter(due).sort(by)],['これから',hit.filter(r=>!due(r)&&!r.done).sort(by)],['連絡済み',hit.filter(r=>r.done).sort((a,b)=>b.date.localeCompare(a.date))]])if(g.length)out.push(el('h2','',h),...g.map(card));
+ if(!out.length)out.push(el('p','none',rows.length?'あてはまるものはありません。':'まだ記録がありません。上の「打ち合わせを書く」から始めてください。'));
+ $('list').replaceChildren(...out)};
+
+const F=['date','who','body','memo','call'];
+const open=(r,v)=>{editing=r?r.id:null;$('ed-t').textContent=r?'打ち合わせを直す':'打ち合わせを書く';$('del').hidden=!r;$('err').hidden=true;
+ for(const k of F)$('e-'+k).value=(v||r||{date:iso()})[k]||'';if(!$('ed').open)$('ed').showModal()};
+const vals=()=>Object.fromEntries(F.map(k=>[k,$('e-'+k).value.trim()]));
+$('add').onclick=()=>open();
+$('cancel').onclick=()=>$('ed').close();
+$('quick').onclick=e=>{const d=e.target.dataset.d;if(d!=null)$('e-call').value=d===''?'':iso(+d)};
+$('f').onsubmit=e=>{e.preventDefault();const v=vals();if(!v.who){$('err').hidden=false;$('e-who').focus();return}
+ load();const r=rows.find(x=>x.id===editing);
+ if(r){if(v.call!==r.call)r.done=false;Object.assign(r,v,{sample:false})}else rows.push(clean(v));
+ save();$('ed').close();tab='all';$('q').value='';draw();toast('保存しました')};
+$('del').onclick=()=>{const r=rows.find(x=>x.id===editing);if(!r)return;rows=rows.filter(x=>x!==r);save();$('ed').close();draw();toast(r.who+'を削除しました',()=>rows.push(r))};
+$('clr').onclick=()=>{const s=rows.filter(r=>r.sample);rows=rows.filter(r=>!r.sample);save();draw();toast('見本を消しました',()=>rows.push(...s))};
+$('q').oninput=draw;
+$('bk').onclick=()=>{$('bmsg').textContent='';$('b-in').value='';$('bd').showModal()};
+$('bclose').onclick=()=>$('bd').close();
+$('copy').onclick=async()=>{const s=JSON.stringify(rows);try{await navigator.clipboard.writeText(s);$('bmsg').textContent=`${rows.length}件の控えをコピーしました。`}catch{$('b-in').value=s;$('b-in').select();$('bmsg').textContent='自動でコピーできませんでした。上の欄の文字を選んでコピーしてください。'}};
+$('restore').onclick=()=>{try{const a=JSON.parse($('b-in').value.trim());if(!Array.isArray(a)||a.some(r=>!r||typeof r!=='object'||!r.who))throw 0;
+ const m=new Map(rows.map(r=>[r.id,r]));for(const r of a.map(clean))m.set(r.id,r);rows=[...m.values()];save();draw();$('bmsg').textContent=`${a.length}件を読み込みました。`}catch{$('bmsg').textContent='読み込めませんでした。控えの文字を最初から最後まで貼り付けてください。'}};
+// 別のタブでの変更と、日付が変わったときに表示を合わせる
+addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});
+let today=iso();const tick=()=>{if(today!==iso()){today=iso();draw()}};
+setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();draw()}});
+load();draw();
+}</script></body></html>
